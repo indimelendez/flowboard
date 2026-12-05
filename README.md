@@ -60,3 +60,7 @@ Free Supabase projects are paused after a period of inactivity. If the board sto
 Vitest and React Testing Library, in `src/**/*.test.ts(x)`. Supabase is replaced by an in-memory fake (`src/test/fakeSupabase.ts`, wired in `src/test/setup.ts`), and `fetch` is blocked, so tests never reach a real database or need `.env.local`. Tests run in the `America/Los_Angeles` time zone on purpose (see `src/test/globalSetup.ts`). Tests marked `Regression:` lock in earlier bug fixes.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs `npm test` and `npm run build` on every push to `main` and every pull request.
+
+## Deploying
+
+Vercel deploys every push to GitHub (production for `main`, a preview URL for other branches and pull requests). `vercel.json` makes the build run `npm test` first, so a failing test stops the deploy and the previous version stays live. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under Vercel > Project Settings > Environment Variables; the build can't supply them, and the app shows an error without them.
