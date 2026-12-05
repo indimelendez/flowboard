@@ -1,0 +1,18 @@
+node_modules
+dist
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Extra safety: keys, certs, Supabase CLI local state
+*.pem
+*.key
+*.p12
+.supabase/
+supabase/.temp/
+supabase/.env
+supabase/.env.*
+.vercel
+.netlify
