@@ -65,9 +65,10 @@ export function Column({
             categories={categories}
             onEdit={onEditCard}
             onDelete={onDeleteCard}
+            onMove={(moved, columnId) => onMoveCard(moved.id, columnId)}
           />
         ))}
-        {cards.length === 0 && <p className="empty">Drop cards here</p>}
+        {cards.length === 0 && <p className="empty">No cards yet</p>}
       </div>
     </section>
   )

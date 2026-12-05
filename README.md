@@ -11,6 +11,7 @@ Copy `.env.example` to `.env.local` and fill in your Supabase project URL and pu
 ```sh
 npm install
 npm run dev      # development server
+npm test         # run the unit tests once (npm run test:watch to re-run on save)
 npm run build    # type-check, then production build into dist/
 npm run preview  # serve the production build
 ```
@@ -53,3 +54,9 @@ Free Supabase projects are paused after a period of inactivity. If the board sto
 - Drag and drop uses the native HTML5 API. It has no keyboard support, and support on touch devices varies.
 - Dropping a card moves it to the bottom of the new column. Cards can't be reordered within a column.
 - Deleting asks for confirmation. Once confirmed, it can't be undone.
+
+## Tests
+
+Vitest and React Testing Library, in `src/**/*.test.ts(x)`. Supabase is replaced by an in-memory fake (`src/test/fakeSupabase.ts`, wired in `src/test/setup.ts`), and `fetch` is blocked, so tests never reach a real database or need `.env.local`. Tests run in the `America/Los_Angeles` time zone on purpose (see `src/test/globalSetup.ts`). Tests marked `Regression:` lock in earlier bug fixes.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs `npm test` and `npm run build` on every push to `main` and every pull request.

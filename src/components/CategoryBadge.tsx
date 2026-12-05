@@ -12,7 +12,8 @@ export function CategoryBadge({ categoryId, categories }: CategoryBadgeProps) {
   const index = categories.findIndex((category) => category.id === categoryId)
   if (index === -1) return null
   return (
-    <span className={`category category-${index % COLOR_COUNT}`} title="Category">
+    <span className={`category category-${index % COLOR_COUNT}`}>
+      <span className="visually-hidden">Category: </span>
       {categories[index].name}
     </span>
   )
